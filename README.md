@@ -4,7 +4,7 @@
 
 **Deployed:** https://kdotll.github.io/mgt3745-final-kdotll/ (API: https://mgt3745-final.kdotll.workers.dev/entries)
 
-**Status:** Working — live GitHub Pages front end + Cloudflare Worker/D1 persistence (apostrophemgt3745-entriesapostrophe), deterministic 4-criterion knockout gate, keyboard triage drawer, and real-time search/status filtering are deployed and verified.
+**Status:** Working — live GitHub Pages front end + Cloudflare Worker/D1 persistence (`mgt3745-entries`), deterministic 4-criterion knockout gate, keyboard triage drawer, and real-time search/status filtering are deployed and verified.
 
 **Hours spent:** 15.5
 
