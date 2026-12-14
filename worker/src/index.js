@@ -8,10 +8,11 @@ function getCorsHeaders(request) {
     origin.startsWith("http://localhost") ||
     origin.includes("https://psychic-winner-5vxrqx97qpg5cx95") ||
     origin.includes(".app.github.dev") ||
-    origin.includes(".github.dev");
+    origin.includes(".github.dev") ||
+    origin.endsWith(".github.io");
 
   return {
-    "access-control-allow-origin": isAllowed ? origin : "https://psychic-winner-5vxrqx97qpg5cx95-5500.app.github.dev",
+    "access-control-allow-origin": isAllowed ? origin : "https://kdotll.github.io",
     "access-control-allow-methods": "GET, POST, OPTIONS",
     "access-control-allow-headers": "content-type",
     "vary": "Origin"
