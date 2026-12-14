@@ -16,7 +16,10 @@ function evaluateEligibility(degree, gradYear, workAuth, relocation) {
   const isDegreeValid = APPROVED_DISCIPLINES.includes(normalizedDegree);
   const parsedYear = Number(gradYear);
   const isGradValid = Number.isInteger(parsedYear) && parsedYear >= 2025 && parsedYear <= 2028;
-  const isAuthValid = (workAuth || "").trim() === "US Citizen / Permanent Resident";
+  const normalizedAuth = (workAuth || "").trim();
+  const isAuthValid =
+  normalizedAuth === "US Citizen / Permanent Resident" ||
+  normalizedAuth === "Yes";
   const isReloValid = (relocation || "").trim() === "Yes";
 
   const failures = [];
@@ -203,10 +206,9 @@ async function handleFormSubmit(event) {
       const errData = await response.json().catch(() => ({}));
       throw new Error(errData.error || `HTTP ${response.status}`);
     }
-    const created = await response.json();
-    allCandidates.unshift(created);
-    selectedIndex = 0;
-    inspectedId = created.id;
+    await fetchCandidates();
+    selectedIndex = allCandidates.length - 1;
+    inspectedId = allCandidates[selectedIndex]?.id ?? null;
     event.target.reset();
     setStatusBanner(`Candidate evaluated and saved as ${verdict.status}.`);
     renderCandidateList();
