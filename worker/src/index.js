@@ -67,7 +67,7 @@ async function handle(request, env, CORS) {
     const candidateName = body.name || body.text;
     const degree = body.degree || (body.text ? "Mechanical Engineering" : null);
     const gradYear = body.gradYear || body.grad_year || (body.text ? 2026 : null);
-    const workAuth = body.workAuth || (body.text ? "Yes" : null);
+    const workAuth = body.workAuth || body.work_auth || (body.text ? "Yes" : null);
     const relocation = body.relocation || (body.text ? "Yes" : null);
     const status = body.status || (body.text ? "Eligible" : null);
 
@@ -82,17 +82,27 @@ async function handle(request, env, CORS) {
     const parsedYear = parseInt(gradYear, 10);
 
     // Secure parameterized query using bind()
-    await env.DB.prepare(
+    const insertResult = await env.DB.prepare(
       "INSERT INTO entries (name, degree, grad_year, work_auth, relocation, status) VALUES (?, ?, ?, ?, ?, ?)"
     )
       .bind(candidateName, degree, parsedYear, workAuth, relocation, status)
       .run();
 
     return Response.json(
-      { message: "Candidate evaluation saved successfully." },
+      {
+        id: insertResult?.meta?.last_row_id ?? Date.now(),
+        name: candidateName,
+        text: candidateName,
+        degree,
+        grad_year: parsedYear,
+        work_auth: workAuth,
+        relocation,
+        status,
+        message: "Candidate evaluation saved successfully."
+      },
       { status: 201, headers: CORS }
     );
-  }
 
   return new Response("not found", { status: 404, headers: CORS });
+}
 }
