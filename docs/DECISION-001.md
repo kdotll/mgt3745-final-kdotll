@@ -1,14 +1,29 @@
-# DECISION-001: <a choice between actions>
+# DECISION-001: Expand F-01 Discipline Eligibility Gate vs. Keep Mechanical-Only Filter
 
-## Committed before the evidence (<YYYY-MM-DD>)
-Default action: <cheap, reversible>
-Owner and deadline: <you, date>
-Evidence that would change it:
-- Outcome: <metric, defined as a query or test in evals/>
-- Threshold: <how much is enough>
-- Guardrail: <what must stay acceptable>
+**Status:** Open (pending resolution)
+**Owner:** Kenneth Riley II
+**Deadline:** 2026-12-14 21:00 ET
+**Related Artifacts:** `context/FEATURES.md` (`F-01`), `context/USERS.md`, `evals/f01.test.js`, `docs/FEEDBACK.md`
 
-## Resolved beneath (<YYYY-MM-DD>)
-Result: <numbers, with n>
-Decision: <ship / iterate / stop>
-Reversal trigger: <what would make you revisit it>
+## Context
+During initial prototyping, `evaluateEligibility()` in `app.js` restricted degree eligibility strictly to `"Mechanical Engineering"` to validate the deterministic 4-criterion knockout gate. However, `context/USERS.md` and `README.md` define the target user workflow around high-volume campus recruiters screening entry-level engineering requisitions across Mechanical, Industrial, Electrical, and Computer Science roles. Keeping a Mechanical-only filter rejects valid engineering applicants in adjacent disciplines during live recruiter observation sessions.
+
+## Options Considered
+* **Option A — Expand `F-01` to Four Core Engineering Disciplines:** Update `evaluateEligibility()` in `app.js` to accept `"Mechanical Engineering"`, `"Industrial Engineering"`, `"Electrical Engineering"`, and `"Computer Science"` while keeping graduation window, U.S. work authorization, and relocation rules unchanged.
+* **Option B — Keep Single-Discipline Mechanical Gate:** Leave `evaluateEligibility()` restricted to `"Mechanical Engineering"` only and require recruiters to manually override other engineering majors.
+
+## Choice
+Proceed with **Option A**—expand the `F-01` deterministic degree eligibility rule in `app.js` to accept `"Mechanical Engineering"`, `"Industrial Engineering"`, `"Electrical Engineering"`, and `"Computer Science"`, rather than keeping the single-discipline Mechanical Engineering gate.
+
+## Criteria (committed before evidence)
+* **Outcome:** Automated assertion query in `evals/f01.test.js` (`F-01b`) verifying that `evaluateEligibility()` returns `"Eligible"` for all four approved engineering disciplines (`Mechanical Engineering`, `Industrial Engineering`, `Electrical Engineering`, and `Computer Science`) when graduation window, U.S. work authorization, and relocation rules pass, while still returning `"Ineligible"` for non-engineering degrees or any failed knockout criterion.
+* **Threshold:** 100% of `node:test` EARS assertions in `evals/f01.test.js` pass (`npm test`), and at least 2 of 3 observed real users in `docs/FEEDBACK.md` complete multi-discipline candidate triage in under 15 seconds per applicant without misclassifying eligible engineering majors.
+* **Guardrail:** 0 unvalidated `POST /entries` writes (`HTTP 400` enforced on missing required fields), 0 leaked API secrets (`worker/test/key.test.js` passing), and 0 false-positive `"Eligible"` verdicts on candidates lacking U.S. work authorization or a valid graduation window.
+
+## Consequences & Risks
+* **Positive:** Aligns `app.js` behavior directly with `context/USERS.md` and `context/FEATURES.md` (`F-01`) without adding runtime dependencies or LLM latency.
+* **Risk & Mitigation:** Expanding allowed strings could accidentally pass partial/malformed degree text if matched loosely; mitigated by matching against an explicit normalized allowlist of exact discipline names and verifying edge cases in `evals/f01.test.js`.
+
+## Resolved beneath
+
+*(Pending evaluation and real-user observation runs; will be resolved beneath this line)*
