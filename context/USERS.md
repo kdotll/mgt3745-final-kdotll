@@ -70,6 +70,6 @@ PROFILE-02: The Proactive Business Applicant
 * *Assumed:* The student's LinkedIn outreach to corporate recruiters is largely unreturned due to recruiter volume constraints.
 
 ## Real users for Module 12
-- **University Recruiter:** reachable via industry recruiting contact / phone
-- **Engineering Career Advisor:** reachable via Georgia Tech Career Center ambassador team meetings
-- **Engineering Senior:** reachable via Georgia Tech BSME cohort email
+- **Undergraduate biology student:** reachable via peer student network 
+- **Senior developer:** reachable via industry recruiting contact / phone 
+- **Corporate finance analyst:** reachable via industry peer contact 

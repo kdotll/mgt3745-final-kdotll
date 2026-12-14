@@ -2,13 +2,16 @@
 
 | Criterion | Evidence (link) | What I would improve |
 |---|---|---|
-| Specification | | |
-| Architecture | | |
-| Implementation | | |
-| Delegation | | |
-| Verification | | |
-| Communication | | |
-| Craft | | |
+| Specification | [`context/PROJECT.md`](../context/PROJECT.md), [`context/USERS.md`](../context/USERS.md), [`context/FEATURES.md`](../context/FEATURES.md), [`docs/DECISION-001.md`](DECISION-001.md) | Add an explicit EARS requirement and UI control for one-click filter reset after User 3 hesitated briefly before selecting `All Statuses` in [`docs/FEEDBACK.md`](FEEDBACK.md). |
+| Architecture | [`context/ARCHITECTURE.md`](../context/ARCHITECTURE.md), [`docs/ADR-001.md`](ADR-001.md), [`docs/DEPLOY.md`](DEPLOY.md) | Centralize allowed CORS origins in `wrangler.toml` environment variables rather than hardcoding preview and GitHub Pages hostnames inside `worker/src/index.js`. |
+| Implementation | [`index.html`](../index.html), [`app.js`](../app.js), [`styles.css`](../styles.css), [`worker/src/index.js`](../worker/src/index.js) | Standardize API request/response keys strictly to `camelCase` across front end and Worker from the start to avoid supporting both `workAuth` and `work_auth` compatibility fallbacks. |
+| Delegation | [`context/AGENTS.md`](../context/AGENTS.md), [`docs/DDR-001.md`](DDR-001.md), [`docs/DDR-002.md`](DDR-002.md), [`docs/DDR-LOG.md`](DDR-LOG.md) | Scope AI-assisted test generation prompts with explicit ES module (`import`) and `node:vm` global-binding instructions upfront so `evals/f01.test.js` runs on the first pass without syntax retries. |
+| Verification | [`evals/f01.test.js`](../evals/f01.test.js), [`worker/test/key.test.js`](../worker/test/key.test.js), [`context/EVALS.md`](../context/EVALS.md), [`docs/FEEDBACK.md`](FEEDBACK.md) | Add an automated Playwright end-to-end browser check against `https://kdotll.github.io/mgt3745-final-kdotll/` so cross-origin `OPTIONS`/`POST` preflight issues are caught in CI before live user sessions. |
+| Communication | [`README.md`](../README.md), [`docs/AUDIT.md`](AUDIT.md), [`docs/SOURCING-AUDIT.md`](SOURCING-AUDIT.md), [`context/STYLE.md`](../context/STYLE.md) | Include a short annotated screenshot of the Quick Inspect drawer alongside [`docs/feature-demo.gif`](feature-demo.gif) in `README.md` for readers scanning on mobile devices. |
+| Craft | [`styles.css`](../styles.css), [`app.js`](../app.js), [`docs/feature-demo.gif`](feature-demo.gif), [`docs/persistence-evidence.gif`](persistence-evidence.gif) | Add an explicit **Clear Filters** button next to the Status Filter dropdown and subtle keyboard shortcut badges (`↓` / `↑` / `Enter`) on candidate rows to increase keyboard triage discoverability. |
 
 ## Homogenization Check
-What about this deliverable could AI not have generated without you? Point to evidence: the Gate decisions, DDR rationale, the RAT, your real users, your decision memo.
+What this deliverable contains that AI could not have generated without me:
+- **Domain-calibrated Gate decisions (`docs/DECISION-001.md` & `context/FEATURES.md`):** Grounded in my firsthand experience as a Georgia Tech Mechanical Engineering senior and Career Center Lead Ambassador reviewing technical recruiting screens, I rejected generic LLM resume scoring (`docs/ADR-001.md`) in favor of a deterministic 4-criterion knockout gate (`Mechanical`, `Industrial`, `Electrical`, and `Computer Science`; `2025–2028` graduation window; U.S. work authorization; relocation readiness) and pre-committed measurable Outcome, Threshold, and Guardrail criteria before running evals.
+- **DDR rationale & production debugging (`docs/DDR-001.md`, `docs/DDR-002.md`, `context/EVALS.md`):** Every AI-delegated sprint was constrained by explicit file boundaries, token/time budgets, and post-generation diffs—including catching and fixing real cross-origin `.github.io` CORS headers, `work_auth` payload mismatches, and `fetchCandidates()` state sync bugs during live deployment verification.
+- **Pre-committed RAT & real-user observation sessions (`context/EVALS.md` & `docs/FEEDBACK.md`):** I committed the Riskiest Assumption Test and Tight/Loose/Open prediction stakes prior to implementation, then observed 3 real users outside the project team (`12–26s` task completions; `1 of 3` Very disappointed, `2 of 3` Somewhat disappointed, `0 of 3` Not disappointed) on the live GitHub Pages + Cloudflare D1 deployment rather than relying on synthetic data.
